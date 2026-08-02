@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: healthcare
+    database: healthcare-claims-analytics
+    schema: healthcare_analytics
+
+    tables:
+      - name: raw_data

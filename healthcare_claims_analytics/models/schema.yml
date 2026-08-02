@@ -1,0 +1,83 @@
+version: 2
+
+models:
+
+  - name: stg_claims
+    description: "Cleaned healthcare claims data from raw source."
+
+    columns:
+
+      - name: claim_id
+        description: "Unique identifier for each claim."
+        tests:
+          - unique
+          - not_null
+
+      - name: patient_id
+        description: "Identifier for the patient associated with the claim."
+        tests:
+          - not_null
+
+      - name: provider_id
+        description: "Identifier for the provider associated with the claim."
+        tests:
+          - not_null
+
+      - name: claim_amount
+        description: "Billed amount for the claim."
+        tests:
+          - not_null
+
+
+  - name: dim_patient
+    description: "Patient demographic dimension."
+
+    columns:
+
+      - name: patient_id
+        description: "Unique identifier for each patient."
+        tests:
+          - unique
+          - not_null
+
+
+  - name: dim_provider
+    description: "Provider reference dimension."
+
+    columns:
+
+      - name: provider_id
+        description: "Unique identifier for each provider."
+        tests:
+          - unique
+          - not_null
+
+
+  - name: fact_claims
+    description: >
+      Transaction-level healthcare claims fact table.
+      One row represents one submitted claim.
+
+    columns:
+
+      - name: claim_id
+        description: "Unique identifier for each claim."
+        tests:
+          - unique
+          - not_null
+
+      - name: patient_id
+        description: "Foreign key linking claims to patients."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_id
+
+      - name: provider_id
+        description: "Foreign key linking claims to providers."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_provider')
+                field: provider_id
